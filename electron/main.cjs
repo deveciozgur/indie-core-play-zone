@@ -200,7 +200,7 @@ function setupUpdater() {
 function updateFeedAllowed(raw) {
   try {
     const u = new URL(raw);
-    if (u.protocol === 'https:' && u.hostname === 'github.com' && u.pathname.startsWith('/deveciozgur/indie-core-arcade/releases/')) return true;
+    if (u.protocol === 'https:' && u.hostname === 'github.com' && u.pathname.startsWith('/deveciozgur/indie-core-play-zone/releases/')) return true;
     return (u.protocol === 'http:' || u.protocol === 'https:') && ['127.0.0.1', 'localhost', '[::1]'].includes(u.hostname);
   } catch {
     return false;

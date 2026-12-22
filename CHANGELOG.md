@@ -1,6 +1,6 @@
 # Changelog
 
-Every published version is listed on GitHub Releases (`deveciozgur/indie-core-arcade`) and reaches the kiosks through OTA updates. Version numbers are assigned by `npm run ship`. The admin PIN is never written in this file.
+Every published version is listed on GitHub Releases (`deveciozgur/indie-core-play-zone`) and reaches the kiosks through OTA updates. Version numbers are assigned by `npm run ship`. The admin PIN is never written in this file.
 
 ## [Unreleased]
 
