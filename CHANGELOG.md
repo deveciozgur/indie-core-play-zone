@@ -3,6 +3,8 @@
 Every published version is listed on GitHub Releases (`deveciozgur/indie-core-play-zone`) and reaches the kiosks through OTA updates. Version numbers are assigned by `npm run ship`. The admin PIN is never written in this file.
 
 ## [Unreleased]
+### Fixed
+- Shorter hitch when the result screen closes and the home screen returns (about 77 ms down to 35 ms on the test laptop): the confetti is removed as soon as the screen starts to close.
 
 ## [1.1.30] - 2026-12-19
 ### Fixed

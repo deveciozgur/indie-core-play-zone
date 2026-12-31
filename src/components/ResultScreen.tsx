@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useIsPresent } from 'framer-motion';
 import type { PlayLog, Settings } from '../lib/types';
 import { DEFAULT_STAGES } from '../lib/defaults';
 import { todayTop } from '../lib/leaderboard';
@@ -100,6 +100,9 @@ export function ResultScreen({ settings, log, onDone, paused = false }: Props & 
   // konfetiler tek karede değil, düşme sıralarına göre parça parça eklenir: hepsi ayrı bir GPU katmanı olduğundan
   // aynı anda oluşturulmaları ekran açılırken 35–70 ms takılma yaratıyordu (görünüm aynı)
   const [confettiAt, setConfettiAt] = useState(0);
+  // ekran kapanırken konfeti kaldırılır: üst katmanın kapanış animasyonu ~100 konfeti katmanını tek karede baştan
+  // boyatıp ana ekrana dönüşte 60–145 ms takılma yaratıyordu
+  const present = useIsPresent();
   useEffect(() => {
     if (confettiAt >= CONFETTI_SPREAD) return;
     const id = window.setTimeout(() => setConfettiAt((v) => v + CONFETTI_STEP), CONFETTI_STEP * 1000);
@@ -155,7 +158,7 @@ export function ResultScreen({ settings, log, onDone, paused = false }: Props & 
         />
       )}
 
-      {confetti.map((c, i) => c.delay < confettiAt && (
+      {present && confetti.map((c, i) => c.delay < confettiAt && (
         <motion.div
           key={i}
           className="absolute top-0"
