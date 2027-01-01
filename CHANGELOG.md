@@ -4,6 +4,10 @@ Every published version is listed on GitHub Releases (`deveciozgur/indie-core-pl
 
 ## [Unreleased]
 
+## [1.1.33] - 2027-01-01
+### Changed
+- Updated the bundled Fredoka and Rubik font packages to version 6. Nothing changes on screen: text widths and renders were compared on 18 screens before and after.
+
 ## [1.1.32] - 2027-01-01
 ### Security
 - Updated `js-yaml` (used by the updater to read the update feed) to 4.3.3, which fixes a high-severity denial-of-service issue, and the build tools' `tar`, `minimatch` and `glob` to patched versions. `npm audit` reports no known vulnerabilities.
