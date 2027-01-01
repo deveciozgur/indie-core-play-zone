@@ -3,6 +3,8 @@
 Every published version is listed on GitHub Releases (`deveciozgur/indie-core-play-zone`) and reaches the kiosks through OTA updates. Version numbers are assigned by `npm run ship`. The admin PIN is never written in this file.
 
 ## [Unreleased]
+### Security
+- Updated `js-yaml` (used by the updater to read the update feed) to 4.3.3, which fixes a high-severity denial-of-service issue, and the build tools' `tar`, `minimatch` and `glob` to patched versions. `npm audit` reports no known vulnerabilities.
 
 ## [1.1.31] - 2026-12-31
 ### Fixed
