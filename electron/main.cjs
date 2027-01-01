@@ -518,7 +518,9 @@ async function runSelfTest() {
           webgl2: !!c,
           gpu: dbg ? c.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null,
           canvases: document.querySelectorAll('canvas').length,
-          fontsOk: document.fonts.check('700 40px Fredoka'),
+          // boşluksuz metin verilir: boşluk (ve varsayılan denetim metni), yüklenmesi gerekmeyen alt kümelerde de (İbranice vb.)
+          // bulunduğu için @fontsource 6 ile hep false dönerdi
+          fontsOk: document.fonts.check('700 40px Fredoka', 'INDIECORE0123456789') && document.fonts.check('700 40px Rubik', 'ŞĞİşğ'),
           demoOverlay,
           badge: document.body.innerText.includes('LAUNCH ZONE'),
           bridge: !!window.kioskApp && window.kioskApp.isDesktop === true,

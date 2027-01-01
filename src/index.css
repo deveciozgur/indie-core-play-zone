@@ -1,5 +1,6 @@
 @import "tailwindcss";
-/* Yerel paketlenmiş fontlar (çevrimdışı). Her dosya latin + latin-ext içerir: İ Ş Ğ Ü Ö Ç */
+/* Yerel paketlenmiş fontlar (çevrimdışı). Rubik tüm Türkçe harfleri içerir. Fredoka'da Ş Ğ İ ş ğ YOK (ı Ö Ü Ç var):
+   başlıklarda bu harfler yazı tipi sırasındaki Rubik'ten çizilir (--font-display). */
 @import "@fontsource/fredoka/500.css";
 @import "@fontsource/fredoka/600.css";
 @import "@fontsource/fredoka/700.css";
